@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リフォームみっけ｜職人さんの強みを発信に変える</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #B85C38;
+  --primary-dark: #8B3D22;
+  --primary-light: #E8845E;
+  --cream: #FDF6ED;
+  --warm-white: #FFFCF7;
+  --dark: #2C1A0E;
+  --mid: #7A5C44;
+  --light-brown: #C4A882;
+  --border: #E8DDD4;
+  --accent: #3A7D44;
+  --line-green: #06C755;
+  --insta-gradient: linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  --shadow: 0 4px 24px rgba(44,26,14,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+body.theme-gray {
+  --primary:#5C6B7A; --primary-dark:#3D4F5E; --primary-light:#8AA0B4;
+  --cream:#F2F4F6; --warm-white:#FAFBFC; --dark:#1A2330; --mid:#5A6A7A;
+  --light-brown:#A0B0C0; --border:#D8E0E8; --shadow:0 4px 24px rgba(26,35,48,0.12);
+}
+body.theme-green {
+  --primary:#3A7D44; --primary-dark:#275C30; --primary-light:#5BA36A;
+  --cream:#F0F7F1; --warm-white:#F8FCF8; --dark:#1A2E1C; --mid:#4A6E50;
+  --light-brown:#8EB898; --border:#C8E0CC; --shadow:0 4px 24px rgba(26,46,28,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;}
+
+/* HEADER */
+.app-header{background:var(--dark);padding:13px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:200;}
+.logo{font-family:'Noto Serif JP',serif;font-size:19px;font-weight:900;color:var(--cream);letter-spacing:.04em;flex:1;}
+.logo span{color:var(--primary-light);}
+.hbtn{width:38px;height:38px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.hbtn:hover{background:rgba(255,255,255,.2);}
+
+/* TAB NAV */
+.tab-nav{background:var(--dark);display:flex;padding:0 6px 12px;border-bottom:1px solid rgba(255,255,255,.06);}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 3px 9px;border:none;background:none;cursor:pointer;position:relative;color:rgba(255,255,255,.3);transition:color .2s;font-family:'Noto Sans JP',sans-serif;}
+.tab-btn.active{color:var(--primary-light);}
+.tab-btn::after{content:'';position:absolute;bottom:0;left:15%;right:15%;height:2px;border-radius:2px;background:var(--primary-light);opacity:0;transition:opacity .2s;}
+.tab-btn.active::after{opacity:1;}
+.tab-icon{font-size:19px;}
+.tab-label{font-size:10px;font-weight:700;}
+
+/* PAGES */
+.page{display:none;} .page.active{display:block;}
+
+/* CARD */
+.card{background:white;border-radius:var(--radius);padding:20px 16px;margin:12px;box-shadow:var(--shadow);}
+.card-title{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px;display:flex;align-items:center;gap:7px;}
+.cicon{width:28px;height:28px;background:var(--primary);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.card-desc{font-size:12px;color:var(--mid);line-height:1.7;margin-bottom:16px;}
+
+/* FORM */
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:12px;font-weight:700;color:var(--mid);margin-bottom:4px;}
+.fl .req{color:var(--primary);margin-left:3px;}
+.fi,.fta{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-family:'Noto Sans JP',sans-serif;color:var(--dark);background:var(--warm-white);transition:border-color .2s;}
+.fi:focus,.fta:focus{outline:none;border-color:var(--primary);}
+.fta{resize:vertical;min-height:72px;}
+.cbg{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.cbi{display:flex;align-items:center;gap:6px;padding:9px 10px;border:2px solid var(--border);border-radius:8px;cursor:pointer;background:var(--warm-white);transition:all .2s;font-size:12px;line-height:1.3;}
+.cbi:has(input:checked){border-color:var(--primary);background:#FDF0EA;}
+body.theme-gray .cbi:has(input:checked){background:#EEF2F6;}
+body.theme-green .cbi:has(input:checked){background:#EAF4EB;}
+.cbi input{display:none;}
+
+/* BUTTONS */
+.btn-p{width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(0,0,0,.15);}
+.btn-p:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.btn-s{width:100%;padding:10px;background:transparent;color:var(--mid);border:2px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-copy{padding:7px 14px;background:var(--dark);color:white;border:none;border-radius:7px;font-size:11px;font-weight:700;font-family:'Noto Sans JP',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px;}
+.btn-copy.copied{background:var(--accent);}
+
+/* OUTPUT */
+.oh{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.ol{font-size:12px;font-weight:700;color:var(--mid);}
+.obox{background:var(--warm-white);border:2px solid var(--border);border-radius:var(--radius-sm);padding:13px;font-size:13px;line-height:1.9;color:var(--dark);white-space:pre-wrap;word-break:break-all;min-height:95px;margin-bottom:9px;}
+
+/* TEMPLATE CHIPS */
+.tsel{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.tchip{padding:6px 12px;border:2px solid var(--border);border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;background:white;color:var(--mid);transition:all .2s;white-space:nowrap;font-family:'Noto Sans JP',sans-serif;}
+.tchip.active{border-color:var(--primary);background:var(--primary);color:white;}
+
+/* BADGES */
+.ibadge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;background:var(--insta-gradient);color:white;font-size:11px;font-weight:700;margin-bottom:9px;}
+.lbadge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;background:var(--line-green);color:white;font-size:11px;font-weight:700;margin-bottom:9px;}
+
+/* HEROES */
+.p1hero{background:linear-gradient(135deg,var(--dark) 0%,#4A2C1A 100%);padding:26px 16px 20px;position:relative;overflow:hidden;}
+.p1hero::before{content:'🔨';position:absolute;right:-10px;top:-10px;font-size:100px;opacity:.05;transform:rotate(20deg);}
+.p1hero .hl{font-size:10px;color:var(--primary-light);font-weight:700;letter-spacing:.15em;margin-bottom:6px;}
+.p1hero .ht{font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;color:var(--cream);line-height:1.45;margin-bottom:7px;}
+.p1hero .ht span{color:var(--primary-light);}
+.p1hero .hd{font-size:12px;color:var(--light-brown);line-height:1.75;}
+.rhero{background:linear-gradient(135deg,var(--dark) 0%,var(--primary-dark) 100%);padding:20px 16px 16px;text-align:center;}
+.rhero .rt{font-size:11px;color:var(--light-brown);margin-bottom:3px;}
+.rhero .rn{font-family:'Noto Serif JP',serif;font-size:21px;font-weight:900;color:var(--primary-light);}
+
+/* MISC */
+.div{height:1px;background:var(--border);margin:16px 0;}
+.tips{background:rgba(232,132,94,.08);border-left:4px solid var(--primary-light);border-radius:0 8px 8px 0;padding:10px 12px;font-size:12px;color:var(--mid);line-height:1.75;margin-top:13px;}
+.tips .tt{font-weight:700;color:var(--primary);margin-bottom:2px;font-size:12px;}
+.htags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.hchip{padding:3px 8px;background:rgba(58,125,68,.1);border-radius:20px;font-size:11px;color:var(--accent);font-weight:700;}
+.row{display:flex;gap:8px;} .row .btn-p,.row .btn-s{flex:1;}
+.mt12{margin-top:12px;} .mt16{margin-top:16px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:white;padding:10px 20px;border-radius:22px;font-size:13px;font-weight:700;z-index:999;transition:transform .3s ease;white-space:nowrap;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* DRAWER */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:400;backdrop-filter:blur(2px);}
+.ov.open{display:block;}
+.drawer{position:fixed;bottom:-100%;left:0;right:0;background:white;border-radius:20px 20px 0 0;z-index:500;transition:bottom .35s cubic-bezier(.4,0,.2,1);max-height:88vh;overflow-y:auto;}
+.drawer.open{bottom:0;}
+.dhandle{width:38px;height:4px;background:var(--border);border-radius:2px;margin:11px auto 0;}
+.dhead{padding:14px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px;}
+.dhead .dtitle{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:700;color:var(--dark);flex:1;}
+.dclose{width:30px;height:30px;background:var(--cream);border:none;border-radius:7px;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.dbody{padding:16px 18px 28px;}
+
+/* THEME OPTS */
+.thopts{display:flex;gap:9px;margin-bottom:4px;}
+.thopt{flex:1;border:3px solid var(--border);border-radius:11px;padding:11px 7px;text-align:center;cursor:pointer;transition:all .2s;background:white;}
+.thopt.sel{border-color:var(--primary);}
+.thswatch{width:30px;height:30px;border-radius:50%;margin:0 auto 5px;}
+.thname{font-size:11px;font-weight:700;color:var(--mid);}
+
+/* DRAWER FOOTER */
+.dfooter{border-top:1px solid var(--border);padding:12px 18px 18px;display:flex;justify-content:center;gap:22px;}
+.ghost{font-size:12px;color:var(--light-brown);background:none;border:none;cursor:pointer;font-family:'Noto Sans JP',sans-serif;text-decoration:underline;text-underline-offset:3px;}
+.ghost:hover{color:var(--primary);}
+
+/* HELP STEPS */
+.hstep{display:flex;gap:12px;margin-bottom:18px;align-items:flex-start;}
+.hsnum{width:30px;height:30px;border-radius:50%;background:var(--primary);color:white;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.hscont .stitle{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;}
+.hscont .sbody{font-size:12px;color:var(--mid);line-height:1.8;}
+.hscont .sbody li{margin-left:15px;margin-bottom:2px;}
+.goalbox{background:rgba(184,92,56,.07);border-radius:12px;padding:14px;margin-bottom:20px;}
+.goalbox .gtitle{font-size:12px;font-weight:700;color:var(--primary);margin-bottom:7px;}
+.goalbox .gbody{font-size:13px;color:var(--dark);line-height:1.85;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="logo">リフォーム<span>みっけ</span></div>
+  <button class="hbtn" onclick="openHelp()" title="使い方">❓</button>
+  <button class="hbtn" onclick="openSettings()" title="設定">⚙️</button>
+</header>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="gotoPage(1)" id="nav1">
+    <span class="tab-icon">📝</span><span class="tab-label">強みを入力</span>
+  </button>
+  <button class="tab-btn" onclick="gotoPage(2)" id="nav2">
+    <span class="tab-icon">📸</span><span class="tab-label">投稿文</span>
+  </button>
+  <button class="tab-btn" onclick="gotoPage(3)" id="nav3">
+    <span class="tab-icon">👤</span><span class="tab-label">プロフィール</span>
+  </button>
+  <button class="tab-btn" onclick="gotoPage(4)" id="nav4">
+    <span class="tab-icon">💬</span><span class="tab-label">LINE誘導</span>
+  </button>
+</nav>
+
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="p1hero">
+    <div class="hl">STEP 01 ／ 04</div>
+    <div class="ht">あなたの<span>強み</span>を<br>教えてください</div>
+    <div class="hd">入力した情報をもとに Instagram投稿文・プロフィール・LINE誘導文を自動生成します。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="cicon">🔧</div>得意な工事の種類</div>
+    <div class="card-desc">得意なものをすべて選んでください（複数OK）。</div>
+    <div class="cbg" id="workTypes">
+      <label class="cbi"><input type="checkbox" value="水回りリフォーム（キッチン・お風呂・トイレ）">🚰 水回り全般</label>
+      <label class="cbi"><input type="checkbox" value="キッチンリフォーム">🍳 キッチン</label>
+      <label class="cbi"><input type="checkbox" value="浴室・バスルームリフォーム">🛁 浴室・バス</label>
+      <label class="cbi"><input type="checkbox" value="トイレリフォーム">🚽 トイレ</label>
+      <label class="cbi"><input type="checkbox" value="外壁・屋根リフォーム">🏡 外壁・屋根</label>
+      <label class="cbi"><input type="checkbox" value="内装リフォーム（壁紙・床）">🪵 内装・床</label>
+      <label class="cbi"><input type="checkbox" value="増改築・間取り変更">🏗️ 増改築</label>
+      <label class="cbi"><input type="checkbox" value="バリアフリーリフォーム">♿ バリアフリー</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="cicon">💬</div>こだわりポイント</div>
+    <div class="card-desc">あなたが大切にしていることを選んでください（複数OK）。</div>
+    <div class="cbg" id="commitments">
+      <label class="cbi"><input type="checkbox" value="丁寧な仕上がりにこだわる">✨ 丁寧な仕上がり</label>
+      <label class="cbi"><input type="checkbox" value="迅速な対応・スピード施工">⚡ スピード対応</label>
+      <label class="cbi"><input type="checkbox" value="アフターフォローが充実">🛡️ アフターケア</label>
+      <label class="cbi"><input type="checkbox" value="お客様との対話を大切にする">🤝 丁寧なヒアリング</label>
+      <label class="cbi"><input type="checkbox" value="地元密着で顔が見える安心感">🏘️ 地元密着</label>
+      <label class="cbi"><input type="checkbox" value="予算に合わせた柔軟なプラン提案">💰 予算に合わせた提案</label>
+    </div>
+    <div class="fg mt12">
+      <label class="fl">その他のこだわり（自由記入）</label>
+      <textarea class="fta" id="otherCommitment" placeholder="例：素材選びからお客様と一緒に考えます。"></textarea>
+    </div>
+  </div>
+
+  <div style="padding:0 12px 36px;">
+    <button class="btn-p" onclick="generateAll()">🚐 発信コンテンツを生成する</button>
+  </div>
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="rhero">
+    <div class="rt">Instagram 投稿文</div>
+    <div class="rn" id="insta-name-display">-</div>
+  </div>
+  <div class="card">
+    <div class="ibadge">📸 Instagram</div>
+    <div class="card-title" style="margin-top:6px;"><div class="cicon">✍️</div>投稿タイプを選ぶ</div>
+    <div class="tsel">
+      <button class="tchip active" onclick="selTpl(0,this)">🔨 ビフォーアフター</button>
+      <button class="tchip" onclick="selTpl(1,this)">🚐 現場レポ</button>
+      <button class="tchip" onclick="selTpl(2,this)">💬 お客様の声</button>
+      <button class="tchip" onclick="selTpl(3,this)">🌸 季節ネタ</button>
+      <button class="tchip" onclick="selTpl(4,this)">🏘️ 地域密着PR</button>
+    </div>
+    <div class="oh"><div class="ol">投稿本文</div><button class="btn-copy" onclick="cp('post-output',this)">📋 コピー</button></div>
+    <div class="obox" id="post-output">← まずSTEP①で情報を入力してください</div>
+    <div class="div"></div>
+    <div class="oh"><div class="ol">ハッシュタグセット</div><button class="btn-copy" onclick="cp('hashtag-output',this)">📋 コピー</button></div>
+    <div class="htags" id="hashtag-area"></div>
+    <div class="obox" id="hashtag-output" style="min-height:50px;margin-top:8px;"></div>
+    <div class="tips"><div class="tt">💡 投稿のコツ</div>Before／After写真を1投稿にまとめると反応が上がります。週2〜3回の継続投稿が大切です。</div>
+    <div class="row mt16">
+      <button class="btn-s" onclick="gotoPage(1)">← 入力に戻る</button>
+      <button class="btn-p" onclick="gotoPage(3)">次へ →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="rhero">
+    <div class="rt">Instagram プロフィール文</div>
+    <div class="rn" id="prof-name-display">-</div>
+  </div>
+  <div class="card">
+    <div class="ibadge">📸 プロフィール欄</div>
+    <div class="card-title" style="margin-top:6px;"><div class="cicon">👤</div>プロフィール（140字以内）</div>
+    <div class="card-desc">Instagramのプロフィール欄にそのまま貼り付けて使えます。</div>
+    <div class="oh"><div class="ol">プロフィール本文</div><button class="btn-copy" onclick="cp('prof-output',this)">📋 コピー</button></div>
+    <div class="obox" id="prof-output">← まずSTEP①で情報を入力してください</div>
+    <div id="prof-cc" style="font-size:11px;color:var(--mid);text-align:right;margin-top:3px;"></div>
+    <div class="div"></div>
+    <div class="card-title"><div class="cicon">🔗</div>ハイライト設計（おすすめ）</div>
+    <div style="background:var(--warm-white);border-radius:10px;padding:12px;font-size:13px;line-height:2.1;color:var(--dark);margin-top:9px;">
+      📂 施工事例（ビフォーアフター）<br>
+      📂 お客様の声<br>
+      📂 現場の日常レポート<br>
+      📂 対応エリア&アクセス<br>
+      📂 LINEで無料相談
+    </div>
+    <div class="tips"><div class="tt">💡 プロフィール更新のコツ</div>LINEのリンクをプロフィールのURL欄に設定しておきましょう。「今すぐ連絡できる」感が大切です。</div>
+    <div class="row mt16">
+      <button class="btn-s" onclick="gotoPage(2)">← 戻る</button>
+      <button class="btn-p" onclick="gotoPage(4)">次へ →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="rhero">
+    <div class="rt">LINE 誘導コンテンツ</div>
+    <div class="rn" id="line-name-display">-</div>
+  </div>
+  <div class="card">
+    <div class="lbadge">💬 LINE公式アカウント</div>
+    <div class="card-title" style="margin-top:6px;"><div class="cicon">📩</div>Instagram → LINE誘導文</div>
+    <div class="card-desc">投稿のキャプション末尾やストーリーズに使える誘導文です。</div>
+    <div class="oh"><div class="ol">パターン① シンプル誘導</div><button class="btn-copy" onclick="cp('line1',this)">📋 コピー</button></div>
+    <div class="obox" id="line1">← まずSTEP①で情報を入力してください</div>
+    <div class="div"></div>
+    <div class="oh"><div class="ol">パターン② 特典付き誘導</div><button class="btn-copy" onclick="cp('line2',this)">📋 コピー</button></div>
+    <div class="obox" id="line2">← まずSTEP①で情報を入力してください</div>
+    <div class="div"></div>
+    <div class="oh"><div class="ol">パターン③ ストーリーズ用（短め）</div><button class="btn-copy" onclick="cp('line3',this)">📋 コピー</button></div>
+    <div class="obox" id="line3">← まずSTEP①で情報を入力してください</div>
+    <div class="tips"><div class="tt">💡 LINE誘導を成功させるポイント</div>無料特典（現地調査・見積相談など）をつけると登録率が上がります。</div>
+    <div class="div"></div>
+    <button class="btn-p" onclick="cpAll()">📋 全コンテンツをまとめてコピー</button>
+    <button class="btn-s" onclick="gotoPage(1)">↺ 最初から入力し直す</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ コピーしました！</div>
+
+
+<!-- HELP DRAWER -->
+<div class="ov" id="hov" onclick="closeHelp()"></div>
+<div class="drawer" id="hdrawer">
+  <div class="dhandle"></div>
+  <div class="dhead">
+    <span style="font-size:18px;">❓</span>
+    <div class="dtitle">使い方・このアプリについて</div>
+    <button class="dclose" onclick="closeHelp()">✕</button>
+  </div>
+  <div class="dbody">
+    <div class="goalbox">
+      <div class="gtitle">🎯 このアプリの目的</div>
+      <div class="gbody">
+        一人親方・少人数のリフォーム業者さんが「自分の強みと実績」をInstagramで発信し、<strong>直接問い合わせ・直接営業を増やす</strong>ためのSNSコンテンツ自動生成ツールです。<br><br>大手の下請けから脱却し、「指名で仕事が来る」状態を目指します。
+      </div>
+    </div>
+
+    <div class="hstep">
+      <div class="hsnum">1</div>
+      <div class="hscont">
+        <div class="stitle">📝 強みを入力する</div>
+        <div class="sbody">得意な工事の種類と、仕事へのこだわりをチェックするだけでOKです。<ul><li>チェックを入れるだけ（文章入力不要）</li><li>自由記入欄で独自の強みも追加できます</li><li>名前・エリアなどの基本情報は右上 ⚙️ 設定から登録してください</li></ul></div>
+      </div>
+    </div>
+
+    <div class="hstep">
+      <div class="hsnum">2</div>
+      <div class="hscont">
+        <div class="stitle">📸 Instagram投稿文を生成する</div>
+        <div class="sbody">5パターンの投稿テンプレートが自動で生成されます。<ul><li>ビフォーアフター / 現場レポ / お客様の声 / 季節ネタ / 地域密着PR</li><li>ハッシュタグもエリア・工事種別に合わせて自動生成</li><li>📋ボタンでそのままInstagramに貼り付けできます</li></ul></div>
+      </div>
+    </div>
+
+    <div class="hstep">
+      <div class="hsnum">3</div>
+      <div class="hscont">
+        <div class="stitle">👤 プロフィール文を生成する</div>
+        <div class="sbody">Instagramのプロフィール欄（140字以内）を自動生成します。<ul><li>「何者で・どこで・何が得意か」が一目でわかる文章</li><li>キャンピングカーなどのユニーク情報は自動で強調されます</li></ul></div>
+      </div>
+    </div>
+
+    <div class="hstep">
+      <div class="hsnum">4</div>
+      <div class="hscont">
+        <div class="stitle">💬 LINE誘導文を生成する</div>
+        <div class="sbody">InstagramからLINEへの誘導文を3パターン生成します。<ul><li>シンプル / 特典付き / ストーリーズ用 の3種類</li><li>「まとめてコピー」で全文を一括コピーできます</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tips"><div class="tt">💡 効果を出すためのポイント</div>週2〜3回の投稿継続が最重要です。まずは30日間続けることを目標にしてください。投稿の中で「人柄」が伝わるほど問い合わせが増えやすくなります。</div>
+  </div>
+</div>
+
+
+<!-- SETTINGS DRAWER -->
+<div class="ov" id="sov" onclick="closeSettings()"></div>
+<div class="drawer" id="sdrawer">
+  <div class="dhandle"></div>
+  <div class="dhead">
+    <span style="font-size:18px;">⚙️</span>
+    <div class="dtitle">設定</div>
+    <button class="dclose" onclick="closeSettings()">✕</button>
+  </div>
+  <div class="dbody">
+    <div style="margin-bottom:20px;">
+      <div class="card-title" style="margin-bottom:11px;"><div class="cicon">🏠</div>基本情報</div>
+      <div class="fg">
+        <label class="fl">お名前・屋号<span class="req">必須</span></label>
+        <input type="text" class="fi" id="name" placeholder="例：田中リフォーム工房">
+      </div>
+      <div class="fg">
+        <label class="fl">対応エリア<span class="req">必須</span></label>
+        <input type="text" class="fi" id="area" placeholder="例：埼玉県越谷市・草加市・春日部市周辺">
+      </div>
+      <div class="fg">
+        <label class="fl">職人歴・経験年数</label>
+        <input type="text" class="fi" id="years" placeholder="例：23年">
+      </div>
+      <div class="fg">
+        <label class="fl">施工実績数（おおよそ）</label>
+        <input type="text" class="fi" id="records" placeholder="例：300件以上">
+      </div>
+      <div class="fg" style="margin-bottom:0;">
+        <label class="fl">ユニークポイント（あれば）</label>
+        <input type="text" class="fi" id="unique" placeholder="例：キャンピングカーで現場に伺います">
+      </div>
+    </div>
+    <div class="div"></div>
+    <div style="margin-bottom:4px;">
+      <div class="card-title" style="margin-bottom:11px;"><div class="cicon">🎨</div>カラーテーマ</div>
+      <div class="thopts">
+        <div class="thopt sel" id="th-brown" onclick="setTheme('brown')">
+          <div class="thswatch" style="background:linear-gradient(135deg,#B85C38,#2C1A0E);"></div>
+          <div class="thname">茶系</div>
+        </div>
+        <div class="thopt" id="th-gray" onclick="setTheme('gray')">
+          <div class="thswatch" style="background:linear-gradient(135deg,#5C6B7A,#1A2330);"></div>
+          <div class="thname">グレー系</div>
+        </div>
+        <div class="thopt" id="th-green" onclick="setTheme('green')">
+          <div class="thswatch" style="background:linear-gradient(135deg,#3A7D44,#1A2E1C);"></div>
+          <div class="thname">緑系</div>
+        </div>
+      </div>
+    </div>
+    <div class="div"></div>
+    <button class="btn-p" onclick="saveSettings()">✅ 設定を保存する</button>
+  </div>
+  <div class="dfooter">
+    <button class="ghost" onclick="loadDemo()">デモデータを入力</button>
+    <button class="ghost" onclick="clearAll()">すべてクリア</button>
+  </div>
+</div>
+
+
+<script>
+let userData={}, curTpl=0, curTheme='brown';
+
+function gotoPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  document.getElementById('nav'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function openHelp(){document.getElementById('hov').classList.add('open');document.getElementById('hdrawer').classList.add('open');}
+function closeHelp(){document.getElementById('hov').classList.remove('open');document.getElementById('hdrawer').classList.remove('open');}
+function openSettings(){document.getElementById('sov').classList.add('open');document.getElementById('sdrawer').classList.add('open');}
+function closeSettings(){document.getElementById('sov').classList.remove('open');document.getElementById('sdrawer').classList.remove('open');}
+
+function setTheme(t){
+  curTheme=t;
+  document.body.className=t==='brown'?'':'theme-'+t;
+  document.querySelectorAll('.thopt').forEach(e=>e.classList.remove('sel'));
+  document.getElementById('th-'+t).classList.add('sel');
+}
+
+function saveSettings(){showToast('✅ 設定を保存しました');closeSettings();}
+
+function loadDemo(){
+  document.getElementById('name').value='田中リフォーム工房';
+  document.getElementById('area').value='埼玉県越谷市・草加市・春日部市周辺';
+  document.getElementById('years').value='23年';
+  document.getElementById('records').value='350件以上';
+  document.getElementById('unique').value='キャンピングカーで現場に伺います';
+  showToast('📋 デモデータを入力しました');
+}
+
+function clearAll(){
+  if(!confirm('すべての入力をクリアしますか？'))return;
+  ['name','area','years','records','unique','otherCommitment'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.querySelectorAll('#workTypes input,#commitments input').forEach(c=>c.checked=false);
+  userData={};
+  showToast('🗑️ クリアしました');
+}
+
+function collectInputs(){
+  const wt=[...document.querySelectorAll('#workTypes input:checked')].map(c=>c.value);
+  const cm=[...document.querySelectorAll('#commitments input:checked')].map(c=>c.value);
+  userData={
+    name:document.getElementById('name').value.trim()||'職人さん',
+    area:document.getElementById('area').value.trim()||'お近くのエリア',
+    years:document.getElementById('years').value.trim()||'',
+    records:document.getElementById('records').value.trim()||'',
+    unique:document.getElementById('unique').value.trim()||'',
+    workTypes:wt, commitments:cm,
+    otherCommitment:document.getElementById('otherCommitment').value.trim(),
+  };
+  userData.workText=wt.length>0?wt.join('・'):'リフォーム全般';
+  const ac=[...cm];
+  if(userData.otherCommitment)ac.push(userData.otherCommitment);
+  userData.commitText=ac.length>0?ac.join('、'):'丁寧な仕事';
+}
+
+function generateAll(){
+  collectInputs();
+  genPost(curTpl);genProfile();genLine();
+  ['insta-name-display','prof-name-display','line-name-display'].forEach(id=>{document.getElementById(id).textContent=userData.name;});
+  gotoPage(2);
+}
+
+function getHashtags(){
+  const base=['#リフォーム','#リフォーム工事','#住まいの改善','#職人','#一人親方'];
+  const areas=userData.area.split(/[・、,，\s]+/).filter(a=>a.length>1);
+  const areaTags=areas.slice(0,3).map(a=>'#'+a+'リフォーム');
+  const wmap={'水回り':'#水回りリフォーム','キッチン':'#キッチンリフォーム','浴室':'#お風呂リフォーム','トイレ':'#トイレリフォーム','外壁':'#外壁リフォーム','内装':'#内装リフォーム','増改築':'#増改築','バリアフリー':'#バリアフリーリフォーム'};
+  const wt=Object.entries(wmap).filter(([k])=>userData.workText.includes(k)).map(([,v])=>v).slice(0,3);
+  const uq=userData.unique.includes('キャンピング')?['#キャンピングカー','#旅する職人']:[];
+  return[...new Set([...base,...areaTags,...wt,...uq,'#ビフォーアフター','#施工事例'])];
+}
+
+const tpls=[
+  d=>`✨ Before → After ✨\n\n【${d.workText.split('・')[0]}の施工事例】\n\nお客様のご要望は\n「使いにくかった${d.workText.split('・')[0]}を、毎日気持ちよく使えるように変えたい」\nというもの。\n\n${d.years?d.years+'の経験':'長年の経験'}と丁寧なヒアリングをもとに理想の空間へ仕上げました。\n\n${d.commitments.length>0?'▶ こだわったポイント\n'+d.commitments.slice(0,2).map(c=>'✅ '+c).join('\n')+'\n':''}\n${d.unique?'🚐 '+d.unique+'\n':''}\n「うちもこんな風にしたい」\nそんな気持ちが湧いたら、プロフィールのLINEからお気軽にどうぞ😊\n\n📍 対応エリア：${d.area}`,
+
+  d=>`🚐 今日の現場レポート\n\n本日は ${d.area.split(/[・、]/)[0]} 方面に伺いました！\n\n${d.workTypes.length>0?'今日の工事は「'+d.workTypes[0]+'」です。':'今日もリフォーム現場で汗を流しました。'}\n\n現場に向かう前に、お客様のご要望をしっかり確認。\n「こんなふうにしたい」という想いをカタチにするのが私の仕事です。\n\n${d.unique?'▶ '+d.unique+'\n現地でじっくりご相談に乗ります。\n':''}施工中の様子はストーリーズにも随時アップしています🏠\n\n📍 対応エリア：${d.area}`,
+
+  d=>`💬 お客様の声をいただきました\n\n「最初は不安だったけど、\n 丁寧に説明してくれて安心できました。\n 仕上がりもとても満足しています！」\n\n${d.area.split(/[・、]/)[0]}にお住まいのお客様より\n\n${d.years?'職人歴'+d.years+'、':''}${d.records?d.records+'の施工実績から':'経験から'}\n一件一件、誠実に向き合うことを大切にしています。\n\n${d.unique?'🚐 '+d.unique+'\n':''}まずはLINEでお気軽に！\n（プロフィールのリンクからどうぞ）\n\n📍 対応エリア：${d.area}`,
+
+  d=>`🌸 季節の変わり目、お家の点検はお済みですか？\n\nこれからの時期、特にチェックしてほしいのが\n・水回りの詰まりや水漏れ\n・外壁のひび割れ\n・お風呂場のカビや換気\n\n「気になってるけど、まだ大丈夫かな…」という状態が一番もったいない💦\n\n早めに相談することで修繕コストを大幅に抑えられることが多いです。\n\n${d.unique?'🚐 '+d.unique+'\n':''}現地確認だけでもお気軽にご連絡ください！\n\n📍 対応エリア：${d.area}`,
+
+  d=>`🏘️ ${d.area} で地元に根ざした仕事をしています\n\n${d.name} です。\n\n${d.years?'職人歴'+d.years+'。':''}${d.records?d.records+'の施工をご依頼いただきました。':''}\n\n${d.commitments.slice(0,3).map(c=>'✅ '+c).join('\n')}\n\n大手のリフォーム会社に比べると小さいかもしれませんが、だからこそできる「細かい対応」があります。\n\n${d.unique?'🚐 '+d.unique+'\n':''}まずはLINEで気軽にご相談を😊\n\n📍 対応エリア：${d.area}`,
+];
+
+function selTpl(i,btn){
+  curTpl=i;
+  document.querySelectorAll('.tchip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(Object.keys(userData).length>0)genPost(i);
+}
+
+function genPost(i){
+  document.getElementById('post-output').textContent=tpls[i](userData);
+  const tags=getHashtags();
+  document.getElementById('hashtag-output').textContent=tags.join(' ');
+  const a=document.getElementById('hashtag-area');
+  a.innerHTML='';
+  tags.forEach(t=>{const c=document.createElement('span');c.className='hchip';c.textContent=t;a.appendChild(c);});
+}
+
+function genProfile(){
+  const d=userData;
+  let p=d.unique&&d.unique.includes('キャンピング')
+    ?`🚐 旅する${d.workTypes.length>0?d.workTypes[0].replace(/（.+）/,''):'リフォーム'}職人 | ${d.name}`
+    :`🔨 ${d.workTypes.length>0?d.workTypes.slice(0,2).join('・'):'リフォーム'} | ${d.name}`;
+  p+=`\n📍 ${d.area}`;
+  if(d.years)p+=` | 職人歴${d.years}`;
+  if(d.records)p+=` | 実績${d.records}`;
+  p+=`\n✅ ${d.commitments.length>0?d.commitments.slice(0,2).map(c=>c.replace(/こだわる|が充実|を大切にする|安心感|提案/g,'').trim()).join(' / '):'丁寧な仕上がり'}`;
+  p+=`\n💬 LINEでお気軽にご相談ください↓`;
+  document.getElementById('prof-output').textContent=p;
+  document.getElementById('prof-cc').textContent=`文字数：${p.length}文字`;
+}
+
+function genLine(){
+  const d=userData;
+  const w=d.workTypes.length>0?d.workTypes[0].replace(/（.+）/,''):'リフォーム';
+  document.getElementById('line1').textContent=`💬 ${w}のご相談はLINEで気軽に！\n\n「費用はどのくらいかかる？」\n「うちの場合、どうすれば？」\n\n小さな疑問でも、まずは気軽にメッセージください😊\n${d.name}がお答えします。\n\n▶ プロフィールのリンクからLINE登録できます`;
+  document.getElementById('line2').textContent=`🎁 LINE登録特典\n\n【無料】現地確認＆お見積りご相談\n\n「見るだけでもOK」なので、まずはLINEで写真を送っていただければおおよその費用感をお伝えできます！\n\n${d.unique?'🚐 '+d.unique+'\n':''}直接会ってお話することも大歓迎です。\n\n📍 対応エリア：${d.area}\n👉 プロフィールリンクからLINE登録`;
+  document.getElementById('line3').textContent=`💬 相談・見積りはLINEで！\n費用のこと、まず気軽に聞いてみてください😊\n${d.name} 📍${d.area.split(/[・、]/)[0]}エリア`;
+}
+
+function copyToClipboard(text, onSuccess){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(onSuccess).catch(()=>fallbackCopy(text,onSuccess));
+  } else {
+    fallbackCopy(text, onSuccess);
+  }
+}
+
+function fallbackCopy(text, onSuccess){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.cssText='position:fixed;left:-9999px;top:-9999px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus();ta.select();
+  try{
+    document.execCommand('copy');
+    if(onSuccess)onSuccess();
+  }catch(e){
+    showToast('⚠️ コピーできませんでした');
+  }
+  document.body.removeChild(ta);
+}
+
+function cp(id,btn){
+  const text=document.getElementById(id).textContent;
+  copyToClipboard(text, ()=>{
+    const o=btn.innerHTML;
+    btn.innerHTML='✅ コピー済み';btn.classList.add('copied');showToast();
+    setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('copied');},2000);
+  });
+}
+
+function cpAll(){
+  if(Object.keys(userData).length===0){
+    showToast('⚠️ まず①で情報を入力して生成してください');
+    return;
+  }
+  const ids=['post-output','hashtag-output','prof-output','line1','line2','line3'];
+  const labels=['Instagram投稿文','ハッシュタグ','Instagramプロフィール文','LINE誘導文①','LINE誘導文②','LINE誘導文③'];
+  const s=[];
+  ids.forEach((id,i)=>{
+    s.push('===== '+labels[i]+' =====');
+    s.push(document.getElementById(id).textContent);
+    s.push('');
+  });
+  copyToClipboard(s.join('\n'), ()=>showToast('✅ 全コンテンツをコピーしました！'));
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg||'✅ コピーしました！';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
